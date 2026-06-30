@@ -46,4 +46,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    
+    // Un usuario puede tener muchos prestamos
+    public function prestamos()
+    {
+        return $this->hasMany(Prestamo::class);
+    }
 }
+

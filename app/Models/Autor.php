@@ -16,4 +16,10 @@ class Autor extends Model
         'apellido',
         'nacionalidad',
     ];
+
+    // Un autor puede tener muchos libros (muchos a muchos)
+    public function libros()
+    {
+        return $this->belongsToMany(Libro::class, 'autor_libro');
+    }
 }
